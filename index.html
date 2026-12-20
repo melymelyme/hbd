@@ -190,33 +190,6 @@ button:active {
   touch-action: none;
 }
 
-#winDancer {
-  display: none;
-  justify-content: center;
-  align-items: center;
-  gap: 18px;
-  margin: 20px auto;
-  animation: pop 0.5s ease;
-}
-#winDancer svg {
-  width: 170px;
-  transform-origin: bottom center;
-  animation: dance 1.2s steps(1) infinite;
-}
-#winDancer .note {
-  font-size: 40px;
-  color: #ffadd0;
-  animation: luffyBounce 0.6s ease-in-out infinite;
-}
-#winDancer .note:last-child { animation-delay: 0.3s; }
-
-@keyframes dance {
-  0%   { transform: rotate(-10deg); }
-  25%  { transform: translateY(-14px); }
-  50%  { transform: rotate(10deg); }
-  75%  { transform: translateY(-14px) scaleX(-1); }
-}
-
 #map {
   display: block;
   width: 100%;
@@ -370,6 +343,411 @@ button:active {
 .family .pup { width: 15%; max-width: 62px; height: auto; }
 .family .pup-spaniel { width: 18%; max-width: 76px; }
 
+
+
+/* KISS ANIMATION */
+
+.kiss-scene {
+  width: 100%;
+  max-width: 320px;
+  margin: 8px auto;
+}
+
+.kiss-scene svg {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+/* she walks over, hops up next to him, then drops back down */
+.k-walk { animation: kissWalk 2.4s steps(16, end) both; }
+@keyframes kissWalk {
+  from { transform: translateX(11px); }
+  to   { transform: translateX(-5px); }
+}
+
+.k-hop {
+  animation:
+    kissBob 0.3s steps(1, end) 8 both,
+    kissHop 2.6s linear 2.6s both;
+}
+@keyframes kissBob {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-1px); }
+  100% { transform: translateY(0); }
+}
+@keyframes kissHop {
+  0%   { transform: translateY(0);     animation-timing-function: steps(1, end); }
+  4%   { transform: translateY(-4px);  animation-timing-function: steps(1, end); }
+  8%   { transform: translateY(-8px);  animation-timing-function: steps(1, end); }
+  12%  { transform: translateY(-10px); animation-timing-function: steps(1, end); }
+  75%  { transform: translateY(-10px); animation-timing-function: steps(1, end); }
+  80%  { transform: translateY(-6px);  animation-timing-function: steps(1, end); }
+  85%  { transform: translateY(-2px);  animation-timing-function: steps(1, end); }
+  90%  { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+
+.k-heart-pos { transform: translate(1px, -7px); }
+.k-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kissHeart 0.5s steps(4, end) 3.0s both;
+}
+@keyframes kissHeart {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+.k-mini {
+  animation: kissMini 1.6s linear both;
+}
+@keyframes kissMini {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translate(var(--dx), -9px); opacity: 0; }
+}
+
+
+/* VICTORY BATTLE */
+
+#victory {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: #0e1424;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  font-family: 'Press Start 2P', monospace;
+}
+
+button.bt-skip {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  margin: 0;
+  padding: 8px;
+  font-size: 8px;
+  border-width: 2px;
+  box-shadow: 2px 2px #858384;
+  z-index: 5;
+}
+
+.bt-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.bt-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: #243350;
+  border: 6px solid #ffadd0;
+  box-shadow: 7px 7px #9b477b;
+  color: #542c55;
+  text-align: left;
+}
+
+.bt-scene {
+  position: relative;
+  height: min(300px, 54vh);
+  overflow: hidden;
+  background: linear-gradient(#2a3b5c 0, #2a3b5c 62%, #34506b 62%);
+}
+
+.bt-plat {
+  position: absolute;
+  border-radius: 50%;
+  background: #3f6b5b;
+  border-bottom: 5px solid #2f5246;
+}
+
+.bt-plat-e { right: 6%; bottom: 118px; width: 36%; height: 24px; }
+.bt-plat-p { left: -4%; bottom: -4px; width: 50%; height: 38px; }
+
+.bt-havy {
+  position: absolute;
+  right: 16%;
+  bottom: 128px;
+  width: 16%;
+  transform-origin: 50% 70%;
+}
+
+.bt-lloyd {
+  position: absolute;
+  left: 7%;
+  bottom: 12px;
+  width: 23%;
+}
+
+.bt-havy svg, .bt-lloyd svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.bt-box {
+  position: absolute;
+  background: #fff0f6;
+  border: 3px solid #542c55;
+  box-shadow: 3px 3px #9b477b;
+  padding: 7px 8px;
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+.bt-box-e { left: 3%; top: 10px; width: 42%; }
+.bt-box-p { right: 3%; bottom: 10px; width: 50%; }
+
+.bt-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.bt-bar {
+  flex: 1;
+  height: 8px;
+  background: #cdb9c6;
+  border: 2px solid #542c55;
+}
+
+.bt-fill {
+  height: 100%;
+  width: 100%;
+  background: #4cc38a;
+}
+
+.bt-fill.mid { background: #f2c14e; }
+.bt-fill.low { background: #e0283a; }
+.bt-fill.exp { background: #4aa3df; width: 0%; }
+
+.bt-ball {
+  position: absolute;
+  width: 27px;
+  z-index: 3;
+}
+
+.bt-ball svg, .bt-icon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.bt-star {
+  position: absolute;
+  color: #ffe16b;
+  font-size: 14px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bt-stats, .bt-item {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  background: #fff0f6;
+  border: 4px solid #542c55;
+  box-shadow: 5px 5px #9b477b;
+  padding: 12px 14px;
+  font-size: 9px;
+  line-height: 2;
+  z-index: 3;
+  min-width: 230px;
+}
+
+.bt-stats[hidden], .bt-item[hidden] { display: none; }
+
+.bt-stats .bt-title { text-align: center; margin-bottom: 4px; color: #b45d8b; }
+.bt-stats .bt-line { display: flex; justify-content: space-between; gap: 16px; }
+
+.bt-item { display: flex; align-items: center; gap: 14px; }
+.bt-item[hidden] { display: none; }
+.bt-icon { width: 58px; flex: none; }
+
+.bt-text {
+  position: relative;
+  height: 112px;
+  background: #fff0f6;
+  border-top: 6px solid #ffadd0;
+  padding: 16px 14px;
+  font-size: 11px;
+  line-height: 1.9;
+  cursor: pointer;
+}
+
+#btMsg { white-space: pre-wrap; }
+.bt-text.has-menu #btMsg { width: 48%; }
+
+.bt-arrow {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  font-size: 10px;
+  visibility: hidden;
+  animation: blink 0.8s steps(1) infinite;
+}
+
+.bt-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  border-left: 4px solid #542c55;
+  background: #fff0f6;
+  padding: 8px 8px;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: 4px 2px;
+}
+
+.bt-text.has-menu .bt-menu { display: grid; }
+
+.bt-menu button {
+  margin: 0;
+  padding: 7px 2px;
+  font-size: 9px;
+  background: transparent;
+  color: #542c55;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
+  line-height: 1.3;
+}
+
+.bt-menu button:hover, .bt-menu button:focus { transform: none; }
+.bt-menu button:hover::before, .bt-menu button:focus::before { content: '▶'; margin-right: 3px; }
+.bt-menu button:active { transform: none; box-shadow: none; }
+
+@media (max-width: 400px) {
+  .bt-text { font-size: 10px; padding: 14px 10px; }
+  .bt-menu button { font-size: 8px; }
+  .bt-stats, .bt-item { min-width: 200px; }
+}
+
+/* SECRET TERMINAL */
+
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+#footerSecret { user-select: none; -webkit-user-select: none; cursor: pointer; }
+
+#terminal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(14, 20, 36, 0.88);
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+#terminal.open { display: flex; }
+
+.term-window {
+  width: 100%;
+  max-width: 580px;
+  height: min(540px, 86vh);
+  display: flex;
+  flex-direction: column;
+  background: #1b2640;
+  border: 6px solid #ffadd0;
+  box-shadow: 7px 7px #9b477b;
+  text-align: left;
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  animation: pop 0.3s ease;
+}
+
+.term-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffadd0;
+  color: #542c55;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 8px 10px;
+}
+
+button.term-close {
+  margin: 0;
+  padding: 5px 8px;
+  font-size: 9px;
+  border-width: 2px;
+  box-shadow: 2px 2px #9b477b;
+}
+
+#termOut {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.15;
+  color: #ffe4ef;
+}
+
+#termOut .term-cmd { color: #ffe16b; }
+#termOut .term-ok { color: #79c5a0; }
+#termOut .term-pink { color: #ff9fc8; }
+#termOut .term-dim { color: #8c97b8; }
+
+.term-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 12px 0;
+  border-top: 2px dashed #3a4a73;
+}
+
+button.term-chip {
+  margin: 0;
+  padding: 5px 7px;
+  font-size: 8px;
+  border-width: 2px;
+  box-shadow: 2px 2px #858384;
+}
+
+.term-line {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px 10px;
+}
+
+.term-prompt {
+  color: #79c5a0;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+#termIn {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: #ffe4ef;
+  caret-color: #ffadd0;
+  font-family: inherit;
+  font-size: 22px;
+  padding: 0;
+}
+
 </style>
 </head>
 
@@ -423,6 +801,7 @@ button:active {
     Blow the candles
   </p>
 
+
   <div id="surprise">
     YOU DID IT!! ♡<br>
     <span style="font-size:22px">
@@ -456,8 +835,6 @@ button:active {
   </p>
 
   <canvas id="game" width="300" height="340"></canvas>
-
-  <div id="winDancer"><span class="note">♪</span><svg viewBox="0 0 24 19" shape-rendering="crispEdges" role="img" aria-label="Pixel frog dancing in a party hat"><rect x="11" y="0" width="1" height="1" fill="#ffe16b"/><rect x="12" y="0" width="1" height="1" fill="#ffe16b"/><rect x="11" y="1" width="1" height="1" fill="#ff7fb5"/><rect x="12" y="1" width="1" height="1" fill="#ff7fb5"/><rect x="10" y="2" width="1" height="1" fill="#ff7fb5"/><rect x="11" y="2" width="1" height="1" fill="#ff7fb5"/><rect x="12" y="2" width="1" height="1" fill="#ff7fb5"/><rect x="13" y="2" width="1" height="1" fill="#ff7fb5"/><rect x="4" y="3" width="1" height="1" fill="#1a1418"/><rect x="5" y="3" width="1" height="1" fill="#1a1418"/><rect x="6" y="3" width="1" height="1" fill="#1a1418"/><rect x="7" y="3" width="1" height="1" fill="#1a1418"/><rect x="10" y="3" width="1" height="1" fill="#ffe16b"/><rect x="11" y="3" width="1" height="1" fill="#ffe16b"/><rect x="12" y="3" width="1" height="1" fill="#ffe16b"/><rect x="13" y="3" width="1" height="1" fill="#ffe16b"/><rect x="16" y="3" width="1" height="1" fill="#1a1418"/><rect x="17" y="3" width="1" height="1" fill="#1a1418"/><rect x="18" y="3" width="1" height="1" fill="#1a1418"/><rect x="19" y="3" width="1" height="1" fill="#1a1418"/><rect x="3" y="4" width="1" height="1" fill="#1a1418"/><rect x="4" y="4" width="1" height="1" fill="#8fd18a"/><rect x="5" y="4" width="1" height="1" fill="#8fd18a"/><rect x="6" y="4" width="1" height="1" fill="#8fd18a"/><rect x="7" y="4" width="1" height="1" fill="#8fd18a"/><rect x="8" y="4" width="1" height="1" fill="#1a1418"/><rect x="9" y="4" width="1" height="1" fill="#ff7fb5"/><rect x="10" y="4" width="1" height="1" fill="#ff7fb5"/><rect x="11" y="4" width="1" height="1" fill="#ff7fb5"/><rect x="12" y="4" width="1" height="1" fill="#ff7fb5"/><rect x="13" y="4" width="1" height="1" fill="#ff7fb5"/><rect x="14" y="4" width="1" height="1" fill="#ff7fb5"/><rect x="15" y="4" width="1" height="1" fill="#1a1418"/><rect x="16" y="4" width="1" height="1" fill="#8fd18a"/><rect x="17" y="4" width="1" height="1" fill="#8fd18a"/><rect x="18" y="4" width="1" height="1" fill="#8fd18a"/><rect x="19" y="4" width="1" height="1" fill="#8fd18a"/><rect x="20" y="4" width="1" height="1" fill="#1a1418"/><rect x="2" y="5" width="1" height="1" fill="#1a1418"/><rect x="3" y="5" width="1" height="1" fill="#8fd18a"/><rect x="4" y="5" width="1" height="1" fill="#ffffff"/><rect x="5" y="5" width="1" height="1" fill="#ffffff"/><rect x="6" y="5" width="1" height="1" fill="#ffffff"/><rect x="7" y="5" width="1" height="1" fill="#8fd18a"/><rect x="8" y="5" width="1" height="1" fill="#1a1418"/><rect x="9" y="5" width="1" height="1" fill="#1a1418"/><rect x="10" y="5" width="1" height="1" fill="#1a1418"/><rect x="11" y="5" width="1" height="1" fill="#1a1418"/><rect x="12" y="5" width="1" height="1" fill="#1a1418"/><rect x="13" y="5" width="1" height="1" fill="#1a1418"/><rect x="14" y="5" width="1" height="1" fill="#1a1418"/><rect x="15" y="5" width="1" height="1" fill="#1a1418"/><rect x="16" y="5" width="1" height="1" fill="#8fd18a"/><rect x="17" y="5" width="1" height="1" fill="#ffffff"/><rect x="18" y="5" width="1" height="1" fill="#ffffff"/><rect x="19" y="5" width="1" height="1" fill="#ffffff"/><rect x="20" y="5" width="1" height="1" fill="#8fd18a"/><rect x="21" y="5" width="1" height="1" fill="#1a1418"/><rect x="2" y="6" width="1" height="1" fill="#1a1418"/><rect x="3" y="6" width="1" height="1" fill="#8fd18a"/><rect x="4" y="6" width="1" height="1" fill="#ffffff"/><rect x="5" y="6" width="1" height="1" fill="#1a1418"/><rect x="6" y="6" width="1" height="1" fill="#1a1418"/><rect x="7" y="6" width="1" height="1" fill="#8fd18a"/><rect x="8" y="6" width="1" height="1" fill="#8fd18a"/><rect x="9" y="6" width="1" height="1" fill="#8fd18a"/><rect x="10" y="6" width="1" height="1" fill="#8fd18a"/><rect x="11" y="6" width="1" height="1" fill="#8fd18a"/><rect x="12" y="6" width="1" height="1" fill="#8fd18a"/><rect x="13" y="6" width="1" height="1" fill="#8fd18a"/><rect x="14" y="6" width="1" height="1" fill="#8fd18a"/><rect x="15" y="6" width="1" height="1" fill="#8fd18a"/><rect x="16" y="6" width="1" height="1" fill="#8fd18a"/><rect x="17" y="6" width="1" height="1" fill="#8fd18a"/><rect x="18" y="6" width="1" height="1" fill="#1a1418"/><rect x="19" y="6" width="1" height="1" fill="#1a1418"/><rect x="20" y="6" width="1" height="1" fill="#ffffff"/><rect x="21" y="6" width="1" height="1" fill="#8fd18a"/><rect x="22" y="6" width="1" height="1" fill="#1a1418"/><rect x="2" y="7" width="1" height="1" fill="#1a1418"/><rect x="3" y="7" width="1" height="1" fill="#8fd18a"/><rect x="4" y="7" width="1" height="1" fill="#ffffff"/><rect x="5" y="7" width="1" height="1" fill="#1a1418"/><rect x="6" y="7" width="1" height="1" fill="#1a1418"/><rect x="7" y="7" width="1" height="1" fill="#8fd18a"/><rect x="8" y="7" width="1" height="1" fill="#8fd18a"/><rect x="9" y="7" width="1" height="1" fill="#8fd18a"/><rect x="10" y="7" width="1" height="1" fill="#8fd18a"/><rect x="11" y="7" width="1" height="1" fill="#8fd18a"/><rect x="12" y="7" width="1" height="1" fill="#8fd18a"/><rect x="13" y="7" width="1" height="1" fill="#8fd18a"/><rect x="14" y="7" width="1" height="1" fill="#8fd18a"/><rect x="15" y="7" width="1" height="1" fill="#8fd18a"/><rect x="16" y="7" width="1" height="1" fill="#8fd18a"/><rect x="17" y="7" width="1" height="1" fill="#ffffff"/><rect x="18" y="7" width="1" height="1" fill="#1a1418"/><rect x="19" y="7" width="1" height="1" fill="#1a1418"/><rect x="20" y="7" width="1" height="1" fill="#8fd18a"/><rect x="21" y="7" width="1" height="1" fill="#8fd18a"/><rect x="22" y="7" width="1" height="1" fill="#1a1418"/><rect x="1" y="8" width="1" height="1" fill="#1a1418"/><rect x="2" y="8" width="1" height="1" fill="#8fd18a"/><rect x="3" y="8" width="1" height="1" fill="#8fd18a"/><rect x="4" y="8" width="1" height="1" fill="#8fd18a"/><rect x="5" y="8" width="1" height="1" fill="#8fd18a"/><rect x="6" y="8" width="1" height="1" fill="#8fd18a"/><rect x="7" y="8" width="1" height="1" fill="#8fd18a"/><rect x="8" y="8" width="1" height="1" fill="#8fd18a"/><rect x="9" y="8" width="1" height="1" fill="#8fd18a"/><rect x="10" y="8" width="1" height="1" fill="#8fd18a"/><rect x="11" y="8" width="1" height="1" fill="#8fd18a"/><rect x="12" y="8" width="1" height="1" fill="#8fd18a"/><rect x="13" y="8" width="1" height="1" fill="#8fd18a"/><rect x="14" y="8" width="1" height="1" fill="#8fd18a"/><rect x="15" y="8" width="1" height="1" fill="#8fd18a"/><rect x="16" y="8" width="1" height="1" fill="#8fd18a"/><rect x="17" y="8" width="1" height="1" fill="#8fd18a"/><rect x="18" y="8" width="1" height="1" fill="#8fd18a"/><rect x="19" y="8" width="1" height="1" fill="#8fd18a"/><rect x="20" y="8" width="1" height="1" fill="#8fd18a"/><rect x="21" y="8" width="1" height="1" fill="#8fd18a"/><rect x="22" y="8" width="1" height="1" fill="#1a1418"/><rect x="1" y="9" width="1" height="1" fill="#1a1418"/><rect x="2" y="9" width="1" height="1" fill="#8fd18a"/><rect x="3" y="9" width="1" height="1" fill="#ff9fc8"/><rect x="4" y="9" width="1" height="1" fill="#ff9fc8"/><rect x="5" y="9" width="1" height="1" fill="#8fd18a"/><rect x="6" y="9" width="1" height="1" fill="#8fd18a"/><rect x="7" y="9" width="1" height="1" fill="#8fd18a"/><rect x="8" y="9" width="1" height="1" fill="#1a1418"/><rect x="9" y="9" width="1" height="1" fill="#8fd18a"/><rect x="10" y="9" width="1" height="1" fill="#8fd18a"/><rect x="11" y="9" width="1" height="1" fill="#8fd18a"/><rect x="12" y="9" width="1" height="1" fill="#8fd18a"/><rect x="13" y="9" width="1" height="1" fill="#8fd18a"/><rect x="14" y="9" width="1" height="1" fill="#8fd18a"/><rect x="15" y="9" width="1" height="1" fill="#1a1418"/><rect x="16" y="9" width="1" height="1" fill="#8fd18a"/><rect x="17" y="9" width="1" height="1" fill="#8fd18a"/><rect x="18" y="9" width="1" height="1" fill="#8fd18a"/><rect x="19" y="9" width="1" height="1" fill="#ff9fc8"/><rect x="20" y="9" width="1" height="1" fill="#ff9fc8"/><rect x="21" y="9" width="1" height="1" fill="#8fd18a"/><rect x="22" y="9" width="1" height="1" fill="#1a1418"/><rect x="1" y="10" width="1" height="1" fill="#1a1418"/><rect x="2" y="10" width="1" height="1" fill="#8fd18a"/><rect x="3" y="10" width="1" height="1" fill="#ff9fc8"/><rect x="4" y="10" width="1" height="1" fill="#ff9fc8"/><rect x="5" y="10" width="1" height="1" fill="#8fd18a"/><rect x="6" y="10" width="1" height="1" fill="#8fd18a"/><rect x="7" y="10" width="1" height="1" fill="#8fd18a"/><rect x="8" y="10" width="1" height="1" fill="#8fd18a"/><rect x="9" y="10" width="1" height="1" fill="#1a1418"/><rect x="10" y="10" width="1" height="1" fill="#1a1418"/><rect x="11" y="10" width="1" height="1" fill="#1a1418"/><rect x="12" y="10" width="1" height="1" fill="#1a1418"/><rect x="13" y="10" width="1" height="1" fill="#1a1418"/><rect x="14" y="10" width="1" height="1" fill="#1a1418"/><rect x="15" y="10" width="1" height="1" fill="#8fd18a"/><rect x="16" y="10" width="1" height="1" fill="#8fd18a"/><rect x="17" y="10" width="1" height="1" fill="#8fd18a"/><rect x="18" y="10" width="1" height="1" fill="#8fd18a"/><rect x="19" y="10" width="1" height="1" fill="#ff9fc8"/><rect x="20" y="10" width="1" height="1" fill="#ff9fc8"/><rect x="21" y="10" width="1" height="1" fill="#8fd18a"/><rect x="22" y="10" width="1" height="1" fill="#1a1418"/><rect x="2" y="11" width="1" height="1" fill="#1a1418"/><rect x="3" y="11" width="1" height="1" fill="#8fd18a"/><rect x="4" y="11" width="1" height="1" fill="#8fd18a"/><rect x="5" y="11" width="1" height="1" fill="#8fd18a"/><rect x="6" y="11" width="1" height="1" fill="#8fd18a"/><rect x="7" y="11" width="1" height="1" fill="#8fd18a"/><rect x="8" y="11" width="1" height="1" fill="#8fd18a"/><rect x="9" y="11" width="1" height="1" fill="#8fd18a"/><rect x="10" y="11" width="1" height="1" fill="#8fd18a"/><rect x="11" y="11" width="1" height="1" fill="#8fd18a"/><rect x="12" y="11" width="1" height="1" fill="#8fd18a"/><rect x="13" y="11" width="1" height="1" fill="#8fd18a"/><rect x="14" y="11" width="1" height="1" fill="#8fd18a"/><rect x="15" y="11" width="1" height="1" fill="#8fd18a"/><rect x="16" y="11" width="1" height="1" fill="#8fd18a"/><rect x="17" y="11" width="1" height="1" fill="#8fd18a"/><rect x="18" y="11" width="1" height="1" fill="#8fd18a"/><rect x="19" y="11" width="1" height="1" fill="#8fd18a"/><rect x="20" y="11" width="1" height="1" fill="#8fd18a"/><rect x="21" y="11" width="1" height="1" fill="#1a1418"/><rect x="3" y="12" width="1" height="1" fill="#1a1418"/><rect x="4" y="12" width="1" height="1" fill="#1a1418"/><rect x="5" y="12" width="1" height="1" fill="#8fd18a"/><rect x="6" y="12" width="1" height="1" fill="#8fd18a"/><rect x="7" y="12" width="1" height="1" fill="#8fd18a"/><rect x="8" y="12" width="1" height="1" fill="#e8f6c8"/><rect x="9" y="12" width="1" height="1" fill="#e8f6c8"/><rect x="10" y="12" width="1" height="1" fill="#e8f6c8"/><rect x="11" y="12" width="1" height="1" fill="#e8f6c8"/><rect x="12" y="12" width="1" height="1" fill="#e8f6c8"/><rect x="13" y="12" width="1" height="1" fill="#e8f6c8"/><rect x="14" y="12" width="1" height="1" fill="#e8f6c8"/><rect x="15" y="12" width="1" height="1" fill="#e8f6c8"/><rect x="16" y="12" width="1" height="1" fill="#8fd18a"/><rect x="17" y="12" width="1" height="1" fill="#8fd18a"/><rect x="18" y="12" width="1" height="1" fill="#8fd18a"/><rect x="19" y="12" width="1" height="1" fill="#1a1418"/><rect x="20" y="12" width="1" height="1" fill="#1a1418"/><rect x="2" y="13" width="1" height="1" fill="#1a1418"/><rect x="3" y="13" width="1" height="1" fill="#8fd18a"/><rect x="4" y="13" width="1" height="1" fill="#8fd18a"/><rect x="5" y="13" width="1" height="1" fill="#1a1418"/><rect x="6" y="13" width="1" height="1" fill="#8fd18a"/><rect x="7" y="13" width="1" height="1" fill="#e8f6c8"/><rect x="8" y="13" width="1" height="1" fill="#e8f6c8"/><rect x="9" y="13" width="1" height="1" fill="#e8f6c8"/><rect x="10" y="13" width="1" height="1" fill="#e8f6c8"/><rect x="11" y="13" width="1" height="1" fill="#e8f6c8"/><rect x="12" y="13" width="1" height="1" fill="#e8f6c8"/><rect x="13" y="13" width="1" height="1" fill="#e8f6c8"/><rect x="14" y="13" width="1" height="1" fill="#e8f6c8"/><rect x="15" y="13" width="1" height="1" fill="#e8f6c8"/><rect x="16" y="13" width="1" height="1" fill="#8fd18a"/><rect x="17" y="13" width="1" height="1" fill="#e8f6c8"/><rect x="18" y="13" width="1" height="1" fill="#1a1418"/><rect x="19" y="13" width="1" height="1" fill="#8fd18a"/><rect x="20" y="13" width="1" height="1" fill="#8fd18a"/><rect x="21" y="13" width="1" height="1" fill="#1a1418"/><rect x="1" y="14" width="1" height="1" fill="#1a1418"/><rect x="2" y="14" width="1" height="1" fill="#8fd18a"/><rect x="3" y="14" width="1" height="1" fill="#8fd18a"/><rect x="4" y="14" width="1" height="1" fill="#1a1418"/><rect x="5" y="14" width="1" height="1" fill="#1a1418"/><rect x="6" y="14" width="1" height="1" fill="#8fd18a"/><rect x="7" y="14" width="1" height="1" fill="#e8f6c8"/><rect x="8" y="14" width="1" height="1" fill="#e8f6c8"/><rect x="9" y="14" width="1" height="1" fill="#e8f6c8"/><rect x="10" y="14" width="1" height="1" fill="#e8f6c8"/><rect x="11" y="14" width="1" height="1" fill="#e8f6c8"/><rect x="12" y="14" width="1" height="1" fill="#e8f6c8"/><rect x="13" y="14" width="1" height="1" fill="#e8f6c8"/><rect x="14" y="14" width="1" height="1" fill="#e8f6c8"/><rect x="15" y="14" width="1" height="1" fill="#e8f6c8"/><rect x="16" y="14" width="1" height="1" fill="#e8f6c8"/><rect x="17" y="14" width="1" height="1" fill="#8fd18a"/><rect x="18" y="14" width="1" height="1" fill="#1a1418"/><rect x="19" y="14" width="1" height="1" fill="#1a1418"/><rect x="20" y="14" width="1" height="1" fill="#8fd18a"/><rect x="21" y="14" width="1" height="1" fill="#8fd18a"/><rect x="22" y="14" width="1" height="1" fill="#1a1418"/><rect x="2" y="15" width="1" height="1" fill="#1a1418"/><rect x="3" y="15" width="1" height="1" fill="#1a1418"/><rect x="5" y="15" width="1" height="1" fill="#1a1418"/><rect x="6" y="15" width="1" height="1" fill="#8fd18a"/><rect x="7" y="15" width="1" height="1" fill="#8fd18a"/><rect x="8" y="15" width="1" height="1" fill="#e8f6c8"/><rect x="9" y="15" width="1" height="1" fill="#e8f6c8"/><rect x="10" y="15" width="1" height="1" fill="#e8f6c8"/><rect x="11" y="15" width="1" height="1" fill="#e8f6c8"/><rect x="12" y="15" width="1" height="1" fill="#e8f6c8"/><rect x="13" y="15" width="1" height="1" fill="#e8f6c8"/><rect x="14" y="15" width="1" height="1" fill="#e8f6c8"/><rect x="15" y="15" width="1" height="1" fill="#e8f6c8"/><rect x="16" y="15" width="1" height="1" fill="#8fd18a"/><rect x="17" y="15" width="1" height="1" fill="#8fd18a"/><rect x="18" y="15" width="1" height="1" fill="#1a1418"/><rect x="20" y="15" width="1" height="1" fill="#1a1418"/><rect x="21" y="15" width="1" height="1" fill="#1a1418"/><rect x="4" y="16" width="1" height="1" fill="#1a1418"/><rect x="5" y="16" width="1" height="1" fill="#8fd18a"/><rect x="6" y="16" width="1" height="1" fill="#8fd18a"/><rect x="7" y="16" width="1" height="1" fill="#8fd18a"/><rect x="8" y="16" width="1" height="1" fill="#1a1418"/><rect x="9" y="16" width="1" height="1" fill="#1a1418"/><rect x="10" y="16" width="1" height="1" fill="#1a1418"/><rect x="11" y="16" width="1" height="1" fill="#1a1418"/><rect x="12" y="16" width="1" height="1" fill="#1a1418"/><rect x="13" y="16" width="1" height="1" fill="#1a1418"/><rect x="14" y="16" width="1" height="1" fill="#1a1418"/><rect x="15" y="16" width="1" height="1" fill="#1a1418"/><rect x="16" y="16" width="1" height="1" fill="#8fd18a"/><rect x="17" y="16" width="1" height="1" fill="#8fd18a"/><rect x="18" y="16" width="1" height="1" fill="#8fd18a"/><rect x="19" y="16" width="1" height="1" fill="#1a1418"/><rect x="3" y="17" width="1" height="1" fill="#1a1418"/><rect x="4" y="17" width="1" height="1" fill="#8fd18a"/><rect x="5" y="17" width="1" height="1" fill="#8fd18a"/><rect x="6" y="17" width="1" height="1" fill="#8fd18a"/><rect x="7" y="17" width="1" height="1" fill="#8fd18a"/><rect x="8" y="17" width="1" height="1" fill="#1a1418"/><rect x="15" y="17" width="1" height="1" fill="#1a1418"/><rect x="16" y="17" width="1" height="1" fill="#8fd18a"/><rect x="17" y="17" width="1" height="1" fill="#8fd18a"/><rect x="18" y="17" width="1" height="1" fill="#8fd18a"/><rect x="19" y="17" width="1" height="1" fill="#8fd18a"/><rect x="20" y="17" width="1" height="1" fill="#1a1418"/><rect x="3" y="18" width="1" height="1" fill="#1a1418"/><rect x="4" y="18" width="1" height="1" fill="#1a1418"/><rect x="5" y="18" width="1" height="1" fill="#1a1418"/><rect x="6" y="18" width="1" height="1" fill="#1a1418"/><rect x="7" y="18" width="1" height="1" fill="#1a1418"/><rect x="8" y="18" width="1" height="1" fill="#1a1418"/><rect x="15" y="18" width="1" height="1" fill="#1a1418"/><rect x="16" y="18" width="1" height="1" fill="#1a1418"/><rect x="17" y="18" width="1" height="1" fill="#1a1418"/><rect x="18" y="18" width="1" height="1" fill="#1a1418"/><rect x="19" y="18" width="1" height="1" fill="#1a1418"/><rect x="20" y="18" width="1" height="1" fill="#1a1418"/></svg><span class="note">♫</span></div>
 
   <button onclick="startGame()" id="gameButton">▶ START</button>
 
@@ -502,11 +879,30 @@ button:active {
 
 
   <div class="footer">
-    Beep beep boop
+    <span id="footerSecret">Beep beep boop<span class="blink">_</span></span>
     <br><br>
     
   </div>
 
+</div>
+
+<div id="terminal" role="dialog" aria-label="Secret terminal">
+  <div class="term-window">
+    <div class="term-bar">
+      <span>HAVY-OS TERMINAL</span>
+      <button class="term-close" onclick="closeTerminal()" aria-label="Close terminal">X</button>
+    </div>
+    <div id="termOut"></div>
+    <div class="term-chips" id="termChips">
+      <button class="term-chip" data-cmd="help">help</button>
+      <button class="term-chip" data-cmd="kiss">kiss</button>
+      <button class="term-chip" data-cmd="joke">joke</button>
+    </div>
+    <div class="term-line">
+      <span class="term-prompt">lloyd@oxford:~$</span>
+      <input id="termIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal input">
+    </div>
+  </div>
 </div>
 
 <script>
@@ -657,9 +1053,7 @@ function gameLoop(time) {
     running = false;
     document.getElementById('gameText').textContent = 'Level 22 unlocked!';
     document.getElementById('gameButton').textContent = '↻ PLAY AGAIN';
-    document.getElementById('winDancer').style.display = 'flex';
-    document.getElementById('winDancer').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    makeHearts(25);
+    startVictory();
     return;
   }
 
@@ -667,7 +1061,6 @@ function gameLoop(time) {
 }
 
 function startGame() {
-  document.getElementById('winDancer').style.display = 'none';
   score = 0;
   falling = [];
   spawnWait = 0;
@@ -828,6 +1221,623 @@ function drawMap(time) {
 }
 
 requestAnimationFrame(drawMap);
+
+const victoryArt = {"ticket": ["################", "#yyyyyyyyyyyyyy#", "#ybbbbbbbbbbbby#", "#ybbbbbboobbbby#", "#ybbooooooobkby#", "#ybbbbbboobbbby#", "#ybbbbbbbbbbbby#", "#yyyyyyyyyyyyyy#", "################"], "sushi": ["....########....", "..##oooooooo##..", ".#ooowooowoooo#.", "#oowooowoooowoo#", "#oooooooooooooo#", "#nnnnnnnnnnnnnn#", "#wwwwwwwwwwwwww#", ".#wwwwwwwwwwww#.", "..############.."], "ball": ["..#####..", ".#rrrrr#.", "#rrrrrrr#", "#rrrrrrr#", "####y####", "#wwwwwww#", "#wwwwwww#", ".#wwwww#.", "..#####.."]};
+
+// ===== Victory: wild encounter, catch, level up, items =====
+let victoryAlive = false;
+let sfxCtx = null;
+
+function sfx(kind) {
+  try {
+    sfxCtx = sfxCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (sfxCtx.state === 'suspended') sfxCtx.resume();
+    const songs = {
+      flash: [[220, 0, 0.06]],
+      hit: [[330, 0, 0.08], [220, 0.08, 0.14]],
+      click: [[880, 0, 0.05]],
+      throw: [[500, 0, 0.05], [700, 0.06, 0.05], [900, 0.12, 0.05]],
+      gotcha: [[523, 0, 0.12], [659, 0.14, 0.12], [784, 0.28, 0.12], [1047, 0.42, 0.45]],
+      levelup: [[392, 0, 0.1], [392, 0.12, 0.1], [392, 0.24, 0.1], [523, 0.38, 0.14], [659, 0.54, 0.14], [784, 0.7, 0.5]],
+      item: [[659, 0, 0.1], [784, 0.12, 0.1], [988, 0.24, 0.35]]
+    };
+    (songs[kind] || []).forEach(([freq, start, length]) => {
+      const osc = sfxCtx.createOscillator();
+      const gain = sfxCtx.createGain();
+      const t = sfxCtx.currentTime + start;
+      osc.type = 'square';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.04, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+      osc.connect(gain);
+      gain.connect(sfxCtx.destination);
+      osc.start(t);
+      osc.stop(t + length + 0.02);
+    });
+  } catch (err) {}
+}
+
+function pixelArt(rows, colors) {
+  let pixels = '';
+  rows.forEach((row, y) => {
+    for (let x = 0; x < row.length; x++) {
+      if (colors[row[x]]) pixels += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + colors[row[x]] + '"/>';
+    }
+  });
+  return '<svg viewBox="0 0 ' + rows[0].length + ' ' + rows.length + '" shape-rendering="crispEdges">' + pixels + '</svg>';
+}
+
+const artColors = {
+  '#': '#3b2a3f', y: '#ffe16b', b: '#4aa3df', o: '#ff8a5c', w: '#fff0f6',
+  n: '#2e5e4e', k: '#222222', r: '#ff5f9e'
+};
+
+// the two characters come from the pixel art of the two of you further down the page
+function victorySprites() {
+  const source = document.querySelector('.couple');
+  const rects = Array.from(source.querySelectorAll('rect'));
+  const heartColor = '#ff5f9e';
+  const part = test => rects
+    .filter(r => r.getAttribute('fill') !== heartColor && test(Number(r.getAttribute('x'))))
+    .map(r => r.outerHTML).join('');
+  return {
+    lloyd: '<svg viewBox="0 1 16 27" shape-rendering="crispEdges">' + part(x => x <= 16) + '</svg>',
+    havy: '<svg viewBox="20 12 14 16" shape-rendering="crispEdges">' + part(x => x >= 18) + '</svg>'
+  };
+}
+
+function endVictory(overlay) {
+  if (!victoryAlive) return;
+  victoryAlive = false;
+  overlay.remove();
+  document.body.style.overflow = '';
+  document.getElementById('gameButton').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  makeHearts(25);
+}
+
+async function startVictory() {
+  if (victoryAlive) return;
+  victoryAlive = true;
+  document.body.style.overflow = 'hidden';
+
+  const sprites = victorySprites();
+  const overlay = document.createElement('div');
+  overlay.id = 'victory';
+  overlay.innerHTML =
+    '<button class="bt-skip">SKIP ▶▶</button>' +
+    '<div class="bt-wrap">' +
+      '<div class="bt-scene">' +
+        '<div class="bt-plat bt-plat-e"></div><div class="bt-plat bt-plat-p"></div>' +
+        '<div class="bt-havy">' + sprites.havy + '</div>' +
+        '<div class="bt-lloyd">' + sprites.lloyd + '</div>' +
+        '<div class="bt-box bt-box-e">HAVY' +
+          '<div class="bt-row">HP<div class="bt-bar"><div class="bt-fill" id="btHp"></div></div></div></div>' +
+        '<div class="bt-box bt-box-p"><div>LLOYD <span id="btLv" style="float:right">:L21</span></div>' +
+          '<div class="bt-row">HP<div class="bt-bar"><div class="bt-fill"></div></div></div>' +
+          '<div class="bt-row">EXP<div class="bt-bar"><div class="bt-fill exp" id="btExp"></div></div></div></div>' +
+        '<div class="bt-stats" id="btStats" hidden></div>' +
+        '<div class="bt-item" id="btItem" hidden></div>' +
+      '</div>' +
+      '<div class="bt-text" id="btText"><div id="btMsg"></div><span class="bt-arrow" id="btArrow">▼</span><div class="bt-menu" id="btMenu"></div></div>' +
+    '</div>' +
+    '<div class="bt-flash" id="btFlash"></div>';
+  document.body.appendChild(overlay);
+
+  const $ = id => overlay.querySelector('#' + id);
+  const scene = overlay.querySelector('.bt-scene');
+  const wrap = overlay.querySelector('.bt-wrap');
+  const havyEl = overlay.querySelector('.bt-havy');
+  const lloydEl = overlay.querySelector('.bt-lloyd');
+  const textBox = $('btText'), msg = $('btMsg'), arrow = $('btArrow'), menuEl = $('btMenu');
+  const hpFill = $('btHp'), expFill = $('btExp');
+
+  overlay.querySelector('.bt-skip').addEventListener('click', () => endVictory(overlay));
+
+  const alive = () => { if (!victoryAlive) throw 'aborted'; };
+  const sleepV = ms => new Promise(res => setTimeout(res, ms)).then(alive);
+  const animV = (el, frames, opts) => el.animate(frames, opts).finished.then(alive);
+
+  async function say(text, wait = true) {
+    alive();
+    arrow.style.visibility = 'hidden';
+    msg.textContent = '';
+    let skip = false;
+    const tap = () => { skip = true; };
+    textBox.addEventListener('pointerdown', tap);
+    for (let i = 1; i <= text.length; i++) {
+      msg.textContent = text.slice(0, i);
+      if (!skip) await sleepV(26);
+    }
+    textBox.removeEventListener('pointerdown', tap);
+    if (!wait) return;
+    arrow.style.visibility = 'visible';
+    await new Promise(res => {
+      const done = () => { clearTimeout(timer); textBox.removeEventListener('pointerdown', done); res(); };
+      const timer = setTimeout(done, 1100 + text.length * 30);
+      textBox.addEventListener('pointerdown', done);
+    });
+    arrow.style.visibility = 'hidden';
+    alive();
+  }
+
+  async function menu(prompt, options) {
+    await say(prompt, false);
+    textBox.classList.add('has-menu');
+    menuEl.innerHTML = '';
+    const choice = await new Promise(res => {
+      options.forEach(name => {
+        const b = document.createElement('button');
+        b.textContent = name;
+        b.addEventListener('click', () => { sfx('click'); res(name); });
+        menuEl.appendChild(b);
+      });
+    });
+    menuEl.innerHTML = '';
+    textBox.classList.remove('has-menu');
+    alive();
+    return choice;
+  }
+
+  function tapOn(el, fallback) {
+    return new Promise(res => {
+      const done = () => { clearTimeout(timer); el.removeEventListener('pointerdown', done); res(); };
+      const timer = setTimeout(done, fallback);
+      el.addEventListener('pointerdown', done);
+    });
+  }
+
+  function centerOf(el) {
+    const s = scene.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2, rect: r, srect: s };
+  }
+
+  function setHp(percent) {
+    hpFill.style.width = percent + '%';
+    hpFill.className = 'bt-fill' + (percent <= 20 ? ' low' : percent <= 50 ? ' mid' : '');
+  }
+
+  let hp = 100;
+  async function hitHavy(drop) {
+    sfx('hit');
+    await animV(havyEl, [{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 300 });
+    hp = Math.max(6, hp - drop);
+    hpFill.style.transition = 'width 0.6s steps(10)';
+    setHp(hp);
+    await sleepV(700);
+  }
+
+  async function throwBall(willCatch) {
+    const start = centerOf(lloydEl);
+    const target = centerOf(havyEl);
+    const ball = document.createElement('div');
+    ball.className = 'bt-ball';
+    ball.innerHTML = pixelArt(victoryArt.ball, artColors2());
+    const x0 = start.rect.right - start.srect.left - 4;
+    const y0 = start.rect.top - start.srect.top + start.rect.height * 0.3;
+    ball.style.left = x0 + 'px';
+    ball.style.top = y0 + 'px';
+    scene.appendChild(ball);
+
+    // arc toward Havy
+    const dx = target.x - 13 - x0, dy = target.y - 13 - y0;
+    const frames = [];
+    for (let i = 0; i <= 10; i++) {
+      const t = i / 10;
+      frames.push({ transform: 'translate(' + dx * t + 'px,' + (dy * t - 90 * 4 * t * (1 - t)) + 'px) rotate(' + t * 720 + 'deg)' });
+    }
+    sfx('throw');
+    await animV(ball, frames, { duration: 700, easing: 'linear' });
+    ball.style.left = (x0 + dx) + 'px';
+    ball.style.top = (y0 + dy) + 'px';
+
+    // Havy flashes and gets pulled in
+    sfx('hit');
+    await animV(havyEl, [
+      { transform: 'scale(1)', filter: 'brightness(1)', opacity: 1 },
+      { transform: 'scale(1)', filter: 'brightness(6)', opacity: 1, offset: 0.4 },
+      { transform: 'scale(0.1)', filter: 'brightness(6)', opacity: 0 }
+    ], { duration: 500, fill: 'forwards' });
+
+    // ball drops to the ground
+    const ground = target.rect.bottom - target.srect.top - 26;
+    const fall = ball.animate([
+      { transform: 'translateY(0)' },
+      { transform: 'translateY(' + (ground - (y0 + dy)) + 'px)', offset: 0.6, easing: 'ease-in' },
+      { transform: 'translateY(' + (ground - (y0 + dy) - 12) + 'px)', offset: 0.8 },
+      { transform: 'translateY(' + (ground - (y0 + dy)) + 'px)' }
+    ], { duration: 600, fill: 'none' });
+    await fall.finished;
+    alive();
+    ball.style.top = ground + 'px';
+
+    // shakes: three if it works, just one if she breaks free
+    const shakes = willCatch ? 3 : 1;
+    for (let i = 0; i < shakes; i++) {
+      await sleepV(450);
+      sfx('click');
+      await animV(ball, [{ transform: 'rotate(0)' }, { transform: 'rotate(-28deg)' }, { transform: 'rotate(0)' }, { transform: 'rotate(28deg)' }, { transform: 'rotate(0)' }], { duration: 520 });
+    }
+    await sleepV(400);
+
+    if (!willCatch) {
+      // she breaks free
+      sfx('hit');
+      animV(ball, [{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }).then(() => ball.remove()).catch(() => {});
+      await animV(havyEl, [
+        { opacity: 0, transform: 'scale(0.1)', filter: 'brightness(6)' },
+        { opacity: 1, transform: 'scale(1)', filter: 'brightness(1)' }
+      ], { duration: 350, fill: 'forwards' });
+      return null;
+    }
+
+    sfx('gotcha');
+    const bx = x0 + dx + 13, by = ground + 13;
+    for (let i = 0; i < 6; i++) {
+      const star = document.createElement('span');
+      star.className = 'bt-star';
+      star.textContent = '★';
+      star.style.left = bx - 7 + 'px';
+      star.style.top = by - 7 + 'px';
+      scene.appendChild(star);
+      const angle = (i / 6) * Math.PI * 2;
+      animV(star, [{ transform: 'translate(0,0)', opacity: 1 }, { transform: 'translate(' + Math.cos(angle) * 42 + 'px,' + Math.sin(angle) * 42 + 'px)', opacity: 0 }], { duration: 900, easing: 'ease-out' })
+        .then(() => star.remove()).catch(() => {});
+    }
+    return ball;
+  }
+
+  function artColors2() {
+    return { '#': '#2a2438', r: '#ff5f9e', w: '#fff0f6', y: '#ffe16b' };
+  }
+
+  async function showItem(name, art) {
+    const box = $('btItem');
+    box.innerHTML = '<div class="bt-icon">' + pixelArt(art, artColors) + '</div><div>' + name + '</div>';
+    box.hidden = false;
+    sfx('item');
+    await animV(box, [{ transform: 'translate(-50%,-50%) scale(0.2)' }, { transform: 'translate(-50%,-50%) scale(1.1)' }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: 350 });
+  }
+
+  try {
+    // battle swipe
+    sfx('flash');
+    wrap.style.visibility = 'hidden';
+    await animV($('btFlash'), [
+      { opacity: 0, background: '#fff' }, { opacity: 1, background: '#fff' }, { opacity: 0, background: '#000' },
+      { opacity: 1, background: '#000' }, { opacity: 0, background: '#fff' }, { opacity: 1, background: '#fff' }, { opacity: 0, background: '#fff' }
+    ], { duration: 900 });
+    wrap.style.visibility = 'visible';
+    await animV(wrap, [{ transform: 'scale(0.85)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 250 });
+
+    await say('A wild HAVY appeared!');
+
+    // battle loop: only BAG ends it
+    let caught = false;
+    let ballEl = null;
+    while (!caught) {
+      const choice = await menu('What will LLOYD do?', ['FIGHT', 'BAG', 'RUN']);
+
+      if (choice === 'RUN') {
+        await say("Can't escape!");
+      } else if (choice === 'FIGHT') {
+        const move = await menu('Pick a move!', ['DAD JOKE', 'SLAP', 'PUNCH', 'BACK']);
+        if (move === 'BACK') continue;
+        await say('LLOYD used ' + move + '!');
+        if (move === 'DAD JOKE') {
+          await hitHavy(0);
+          await say("It's not very effective...");
+          await say('HAVY groaned.');
+        } else {
+          await hitHavy(move === 'SLAP' ? 40 : 45);
+          await say(move === 'PUNCH' ? 'A critical hit!' : "It's super effective!");
+          await say(hp <= 15 ? 'HAVY is about to faint!' : 'HAVY looks annoyed.');
+        }
+      } else {
+        const item = await menu('BAG', ['LOVE BALL x1', 'BACK']);
+        if (item === 'BACK') continue;
+        await say('LLOYD threw a LOVE BALL!', false);
+        const result = await throwBall(hp <= 60);
+        if (!result) {
+          await say('Oh no! HAVY broke free!');
+          await say('Maybe weaken her first...');
+          continue;
+        }
+        ballEl = result;
+        await say('Gotcha! HAVY was caught!');
+        caught = true;
+      }
+    }
+
+    await say("HAVY was added to LLOYD's party!");
+    animV(ballEl, [{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }).then(() => ballEl.remove()).catch(() => {});
+
+    // level up
+    await say('LLOYD gained a lot of EXP. Points!');
+    sfx('click');
+    await animV(expFill, [{ width: '0%' }, { width: '100%' }], { duration: 1400, easing: 'steps(14)', fill: 'forwards' });
+    sfx('levelup');
+    $('btLv').textContent = ':L22';
+    await say('LLOYD grew to LV. 22!');
+
+    const stats = $('btStats');
+    stats.innerHTML =
+      '<div class="bt-title">LLOYD  LV.22</div>' +
+      [['MAX HP', '+3'], ['ATTACK', '+2'], ['DEFENSE', '+2'], ['SP. ATK', '+3'], ['SP. DEF', '+1'], ['SPEED', '+2']]
+        .map(([k, v]) => '<div class="bt-line"><span>' + k + '</span><span>' + v + '</span></div>').join('');
+    stats.hidden = false;
+    await tapOn(stats, 7000);
+    stats.hidden = true;
+
+    // key items
+    await showItem('AQUARIUM TICKET', victoryArt.ticket);
+    await say('LLOYD obtained the AQUARIUM TICKET!');
+    await showItem('SUSHI VOUCHER', victoryArt.sushi);
+    await say('LLOYD obtained the SUSHI VOUCHER!');
+    $('btItem').hidden = true;
+    await say('Both can be redeemed in person!');
+
+    makeHearts(20);
+    await menu('Happy birthday, Lloyd!', ['CONTINUE ▶']);
+  } catch (err) {
+    if (err !== 'aborted') console.error(err);
+  }
+  endVictory(overlay);
+}
+
+// ===== Secret terminal =====
+const term = document.getElementById('terminal');
+const termOut = document.getElementById('termOut');
+const termIn = document.getElementById('termIn');
+const prompt$ = 'lloyd@oxford:~$ ';
+
+let termBusy = false;
+let termBooted = false;
+let termHistory = [];
+let historyPos = 0;
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+function termPrint(text, cls) {
+  const line = document.createElement('div');
+  line.textContent = text;
+  if (cls) line.className = cls;
+  termOut.appendChild(line);
+  termOut.scrollTop = termOut.scrollHeight;
+}
+
+async function termLines(lines, delay) {
+  for (const entry of lines) {
+    const [text, cls] = Array.isArray(entry) ? entry : [entry];
+    termPrint(text, cls);
+    await sleep(delay);
+  }
+}
+
+async function openTerminal() {
+  if (term.classList.contains('open')) return;
+  term.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  makeHearts(8);
+
+  if (!termBooted) {
+    termBooted = true;
+    termBusy = true;
+    await termLines([
+      ['booting havy-os v1.0 ...', 'term-dim'],
+      ['[ OK ] loading feelings.dll', 'term-ok'],
+      ['[ OK ] mounting /memories', 'term-ok'],
+      ['[ OK ] connecting Montreal <-> Oxford (5,000 km)', 'term-ok'],
+      ['[ OK ] secret terminal found', 'term-ok'],
+      '',
+      ["welcome, lloyd. type 'help' to start.", 'term-pink']
+    ], 260);
+    termBusy = false;
+  }
+  termIn.focus();
+}
+
+function closeTerminal() {
+  term.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+const jokes = [
+  ['What do you call a fake noodle?', 'An impasta.'],
+  ["Why don't eggs tell jokes?", "They'd crack each other up."],
+  ['Why did the scarecrow win an award?', 'He was outstanding in his field.'],
+  ['What do you call cheese that is not yours?', 'Nacho cheese.'],
+  ["Why can't you trust stairs?", "They're always up to something."],
+  ['What do you call a bear with no teeth?', 'A gummy bear.'],
+  ['Why did the bicycle fall over?', 'It was two tired.'],
+  ["What's brown and sticky?", 'A stick.'],
+  ['How does a penguin build its house?', 'Igloos it together.'],
+  ['What did the ocean say to the beach?', 'Nothing, it just waved.'],
+  ["Why don't skeletons fight each other?", "They don't have the guts."],
+  ['What do you call a dinosaur that crashes his car?', 'Tyrannosaurus wrecks.'],
+  ['Did you hear about the restaurant on the moon?', 'Great food, no atmosphere.'],
+  ['Why did the coffee file a police report?', 'It got mugged.'],
+  ['What do you call a sleeping bull?', 'A bulldozer.'],
+  ['Why do cows wear bells?', "Because their horns don't work."],
+  ['What did the left eye say to the right eye?', 'Between us, something smells.'],
+  ['How do you organize a space party?', 'You planet.'],
+  ['What do you call a factory that makes okay products?', 'A satisfactory.'],
+  ['Why did the tomato turn red?', 'Because it saw the salad dressing.'],
+  ['What do you call a fish wearing a bowtie?', 'Sofishticated.'],
+  ['Why did the math book look sad?', 'It had too many problems.'],
+  ['What do you call a pig that does karate?', 'A pork chop.'],
+  ["I'm reading a book about anti-gravity.", "It's impossible to put down."],
+  ['I used to hate facial hair...', 'but then it grew on me.'],
+  ['I only know 25 letters of the alphabet.', "I don't know y."],
+  ['I told my friend she was drawing her eyebrows too high.', 'She looked surprised.'],
+  ["I'd tell you a construction joke...", "but I'm still working on it."],
+  ["I'm so good at sleeping...", 'I can do it with my eyes closed.'],
+  ['Singing in the shower is fun until you get soap in your mouth.', "Then it's a soap opera."]
+];
+let jokeBag = [];
+
+
+// Builds the little kiss animation out of the pixel art of the two of you
+function buildKissScene() {
+  const source = document.querySelector('.couple');
+  if (!source) return null;
+
+  const heartColor = '#ff5f9e';
+  const rects = Array.from(source.querySelectorAll('rect'));
+  const xOf = r => Number(r.getAttribute('x'));
+  const isHeart = r => r.getAttribute('fill') === heartColor;
+  const lloyd = rects.filter(r => !isHeart(r) && xOf(r) <= 16).map(r => r.outerHTML).join('');
+  const havy = rects.filter(r => !isHeart(r) && xOf(r) >= 18).map(r => r.outerHTML).join('');
+  const bigHeart = rects.filter(isHeart).map(r => r.outerHTML).join('');
+
+  // tiny hearts that float up when they kiss
+  let mini = '';
+  [[-3, 0.9], [0, 1.15], [3, 1.4]].forEach(([dx, delay], i) => {
+    let pixels = '';
+    heartShape.forEach((row, ry) => {
+      for (let c = 0; c < row.length; c++) {
+        if (row[c] === '1') pixels += '<rect x="' + (c * 0.5) + '" y="' + (ry * 0.5) + '" width="0.5" height="0.5" fill="#ff7fb5"/>';
+      }
+    });
+    mini += '<g transform="translate(' + (14.5 + (i - 1) * 0.5) + ' -1)">' +
+      '<g class="k-mini" style="--dx:' + dx + 'px;animation-delay:' + (2.9 + delay * 0.4) + 's">' + pixels + '</g></g>';
+  });
+
+  const wrap = document.createElement('div');
+  wrap.className = 'kiss-scene';
+  wrap.innerHTML =
+    '<svg viewBox="0 -8 46 36" shape-rendering="crispEdges" role="img" aria-label="Pixel art of us sharing a kiss">' +
+      '<g>' + lloyd + '</g>' +
+      '<g class="k-walk"><g class="k-hop"><g>' + havy + '</g></g></g>' +
+      '<g class="k-heart-pos"><g class="k-heart">' + bigHeart + '</g></g>' +
+      mini +
+    '</svg>';
+  return wrap;
+}
+
+const commands = {
+  async help() {
+    await termLines([
+      'available commands:',
+      '  help        show this list',
+      '  uptime      how long we have been running',
+      '  joke        hear a dad joke',
+      '  kiss        self-explanatory',
+      '  exit        leave (come back anytime)'
+    ], 40);
+  },
+
+  async uptime() {
+    const days = Math.floor(Math.max(0, Date.now() - metDate) / 86400000);
+    termPrint('up ' + days + ' days (since 2026-10-20), 1 user (you)');
+  },
+
+  async joke() {
+    // shuffle through every joke before repeating one
+    if (!jokeBag.length) {
+      jokeBag = jokes.slice().sort(() => Math.random() - 0.5);
+    }
+    const joke = jokeBag.pop();
+    if (Array.isArray(joke)) {
+      termPrint(joke[0]);
+      await sleep(1100);
+      termPrint(joke[1], 'term-pink');
+    } else {
+      termPrint(joke);
+    }
+  },
+
+  async kiss() {
+    const scene = buildKissScene();
+    if (!scene) return termPrint('mwah ♡', 'term-pink');
+    termOut.appendChild(scene);
+    termOut.scrollTop = termOut.scrollHeight;
+    await sleep(5400);
+    termPrint('mwah ♡', 'term-pink');
+    makeHearts(10);
+  },
+
+  async exit() {
+    termPrint('logging out... come back anytime ♡', 'term-pink');
+    await sleep(700);
+    closeTerminal();
+  }
+};
+
+async function runCommand(raw) {
+  termPrint(prompt$ + raw, 'term-cmd');
+  const input = raw.trim();
+  if (!input) return;
+
+  termHistory.push(input);
+  historyPos = termHistory.length;
+
+  const space = input.indexOf(' ');
+  const name = (space === -1 ? input : input.slice(0, space)).toLowerCase();
+  const args = space === -1 ? '' : input.slice(space + 1);
+
+  if (Object.prototype.hasOwnProperty.call(commands, name)) {
+    await commands[name](args);
+  } else {
+    termPrint(name + ": command not found. type 'help'");
+  }
+}
+
+async function submitCommand(raw) {
+  if (termBusy) return;
+  termBusy = true;
+  termIn.value = '';
+  try {
+    await runCommand(raw);
+  } finally {
+    termBusy = false;
+    termOut.scrollTop = termOut.scrollHeight;
+    if (term.classList.contains('open')) termIn.focus();
+  }
+}
+
+termIn.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    submitCommand(termIn.value);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (historyPos > 0) termIn.value = termHistory[--historyPos];
+  } else if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    historyPos = Math.min(historyPos + 1, termHistory.length);
+    termIn.value = termHistory[historyPos] || '';
+  } else if (e.key === 'Tab') {
+    e.preventDefault();
+    const typed = termIn.value.toLowerCase();
+    if (typed && !typed.includes(' ')) {
+      const match = Object.keys(commands).find(c => c.startsWith(typed));
+      if (match) termIn.value = match + ' ';
+    }
+  }
+});
+
+document.getElementById('termChips').addEventListener('click', e => {
+  const chip = e.target.closest('[data-cmd]');
+  if (chip) submitCommand(chip.dataset.cmd);
+});
+
+document.getElementById('termOut').addEventListener('click', () => {
+  if (!window.getSelection().toString()) termIn.focus();
+});
+
+// Esc closes the terminal
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeTerminal();
+});
+
+// Way in: click or tap "Beep beep boop" at the bottom
+document.getElementById('footerSecret').addEventListener('click', openTerminal);
+
+// For anyone who opens DevTools
+console.log(
+  '%cpsst, nerd 👀 click "Beep beep boop" at the bottom of the page.',
+  'color:#ff7fb5;font-size:14px'
+);
 
 // Hearts floating occasionally
 setInterval(() => makeHearts(1), 1500);
